@@ -5,6 +5,7 @@ import { useState } from "react";
 function App() {
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
+  const [forecast, setForecast] = useState(null);
 
 async function handleSearch() {
   const geoRes  = await fetch (
@@ -15,12 +16,13 @@ async function handleSearch() {
   const place = geoData.results[0];
    
   const weatherRes = await fetch (
-        `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m`
+        `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto`
 
   );
 
   const weatherData = await weatherRes.json();
   setWeather(weatherData.current);
+  setForecast(weatherData.daily);
 
 
 
@@ -40,6 +42,18 @@ async function handleSearch() {
       <p>You have typed: {city}</p>
       {weather && (
   <p>Temperature: {weather.temperature_2m} °C</p>
+  
+)}
+{forecast && (
+  <div>
+    <h2>5-day forecast</h2>
+    {forecast.time.map((day, index) => (
+      <p key={day}>
+        {day}: High {forecast.temperature_2m_max[index]} °C, Low{" "}
+        {forecast.temperature_2m_min[index]} °C
+      </p>
+    ))}
+  </div>
 )}
     </div>
   );
