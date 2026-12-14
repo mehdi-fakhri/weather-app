@@ -30,7 +30,13 @@ async function handleSearch() {
 
 
   return (
+    
     <div>
+      <div className="clouds">
+  <span className="cloud cloud1"></span>
+  <span className="cloud cloud2"></span>
+  <span className="cloud cloud3"></span>
+</div>
       <h1>Weather App</h1>
       <input
         type="text"
@@ -48,10 +54,10 @@ async function handleSearch() {
   <div>
     <h2>5-day forecast</h2>
     {forecast.time.map((day, index) => (
-      <p key={day}>
+      <div  key={day} className="forecast-day">
         {day}: High {forecast.temperature_2m_max[index]} °C, Low{" "}
         {forecast.temperature_2m_min[index]} °C
-      </p>
+      </div>
     ))}
   </div>
 )}
