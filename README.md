@@ -1,16 +1,20 @@
-# React + Vite
+# Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# What it does
+Write one sentence: what the app does.
 
-Currently, two official plugins are available:
+#  Features
+- Search for a city
+- Current temperature
+- 5-day forecast
+- Switch between °C and °F
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# Built with
+- React
+- Vite
+- Open-Meteo API (free, no key needed)
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+# How you can run it
+1. Clone this repository
+2. Run `npm install`
+3. Run `npm run dev`
